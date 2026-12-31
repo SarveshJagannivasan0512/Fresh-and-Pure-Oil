@@ -17,6 +17,7 @@ export interface Product {
   english: string;
   image: string;
   desc: string;
+  descTa: string; // Tamil description
   tone: string;
   prices: Record<Size, number>; // rupees
 }
@@ -29,6 +30,7 @@ export const PRODUCTS: Product[] = [
     english: "Cold-Pressed Sesame Oil",
     image: "/images/image1.png",
     desc: "Nutty and aromatic, for tempering, frying and finishing.",
+    descTa: "நல்ல மணம் கொண்டது. தாளிக்கவும், பொரிக்கவும், சாப்பாட்டில் ஊற்றவும் ஏற்றது.",
     tone: "bg-[#f3ead5]",
     prices: { "500ml": 230, "1L": 460, "5L": 2300 },
   },
@@ -38,6 +40,7 @@ export const PRODUCTS: Product[] = [
     english: "Cold-Pressed Coconut Oil",
     image: "/images/image2.png",
     desc: "Light and fragrant, for cooking, baking and daily use.",
+    descTa: "லேசானது, மணமானது. சமையலுக்கும் தினசரி பயன்பாட்டுக்கும் ஏற்றது.",
     tone: "bg-[#e8efe6]",
     prices: { "500ml": 215, "1L": 430, "5L": 2150 },
   },
@@ -47,6 +50,7 @@ export const PRODUCTS: Product[] = [
     english: "Cold-Pressed Groundnut Oil",
     image: "/images/image3.png",
     desc: "A warm, rounded oil for everyday cooking.",
+    descTa: "தினசரி சமையலுக்கு ஏற்ற எண்ணெய்.",
     tone: "bg-[#f2dfce]",
     prices: { "500ml": 145, "1L": 290, "5L": 1450 },
   },
@@ -57,27 +61,30 @@ export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`
 export const whatsappLink = (message: string) =>
   `https://wa.me/${SHOP.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
+export type Lang = "en" | "ta";
+
 export interface OrderLine {
-  english: string;
+  name: string;
   size: Size;
   quantity: number;
   price: number;
 }
 
-export function orderMessage(lines: OrderLine[]) {
+export function orderMessage(lines: OrderLine[], lang: Lang) {
+  const t = (en: string, ta: string) => (lang === "ta" ? ta : en);
   const items = lines.map(
-    (l) => `- ${l.english}, ${l.size} x ${l.quantity} = ${rupees(l.price * l.quantity)}`,
+    (l) => `- ${l.name}, ${l.size} x ${l.quantity} = ${rupees(l.price * l.quantity)}`,
   );
   const total = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
   return [
-    `Hello ${SHOP.name}, I would like to order:`,
+    t(`Hello ${SHOP.name}, I would like to order:`, `வணக்கம் ${SHOP.name}, நான் ஆர்டர் செய்ய விரும்புகிறேன்:`),
     ...items,
-    `Total: ${rupees(total)}`,
+    `${t("Total", "மொத்தம்")}: ${rupees(total)}`,
     "",
-    "Name:",
-    "Delivery address:",
-    "Pin code:",
+    t("Name:", "பெயர்:"),
+    t("Delivery address:", "டெலிவரி முகவரி:"),
+    t("Pin code:", "பின் கோடு:"),
     "",
-    "I will pay by UPI after you confirm.",
+    t("I will pay by UPI after you confirm.", "நீங்கள் உறுதி செய்த பிறகு UPI மூலம் பணம் செலுத்துகிறேன்."),
   ].join("\n");
 }
