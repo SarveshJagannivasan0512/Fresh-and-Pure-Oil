@@ -4,7 +4,7 @@ export const SHOP = {
   name: "Fresh and Pure Chekku Oil",
   address: "Thiyagadurgam, Kallakurichi",
   phoneDisplay: "9790359934",
-  whatsappNumber: "919790359934", // country code + number, digits only
+  whatsappNumber: "919361869882", // country code + number, digits only
   instagramUrl: "https://www.instagram.com/freshandpure14/", // paste the full Instagram link between the quotes
 };
 
