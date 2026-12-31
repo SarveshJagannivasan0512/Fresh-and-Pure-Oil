@@ -1,33 +1,40 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { PRODUCTS, rupees, SHOP, whatsappLink } from "@/data/shop";
-
-const steps = ["Choose your oil and size", "Send the order on WhatsApp", "Pay by UPI after we confirm", "Get it at your doorstep"];
+import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
+import { PRODUCTS, rupees, SHOP } from "@/data/shop";
 
 export default function Home() {
+  const { t } = useLanguage();
+  const steps = [
+    t("Choose your oil and size", "எண்ணெயும் அளவும் தேர்வு செய்யுங்கள்"),
+    t("Send the order on WhatsApp", "WhatsApp-இல் ஆர்டர் அனுப்புங்கள்"),
+    t("Pay by UPI after we confirm", "உறுதி செய்த பின் UPI-இல் பணம் செலுத்துங்கள்"),
+    t("Get it at your doorstep", "வீட்டு வாசலில் பெற்றுக்கொள்ளுங்கள்"),
+  ];
   return (
     <main>
-      <section className="relative overflow-hidden bg-[#f6f2e9] pt-[76px]">
-        <div className="container grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-20">
-          <div className="reveal">
-            <p className="eyebrow">{SHOP.address}</p>
-            <h1 className="mt-6 font-display text-[clamp(3rem,6vw,5.5rem)] leading-[.95] tracking-[-.05em]">Fresh and Pure<br /><span className="text-[#d87936]">Chekku Oil.</span></h1>
-            <p className="mt-7 max-w-[500px] text-[17px] leading-8 text-[#527064]">Cold-pressed sesame, coconut and groundnut oils, delivered to your doorstep.</p>
-            <div className="mt-9 flex flex-wrap items-center gap-5">
-              <Link href="/products" className="btn-primary">Explore the oils <ArrowUpRight size={16} /></Link>
-              <a href={whatsappLink(`Hello ${SHOP.name}, I would like to order.`)} target="_blank" rel="noopener noreferrer" className="btn-quiet">Order on WhatsApp <MessageCircle size={15} /></a>
-            </div>
+      {/* Full-width banner. Swap the image here when you have a photo of oil being poured. */}
+      <section className="relative overflow-hidden bg-[#f5e0ae] pt-[76px] md:min-h-[680px]">
+        <div className="container relative z-10 py-12 md:flex md:min-h-[600px] md:items-center">
+          <div className="reveal md:max-w-[50%]">
+            <p className="eyebrow">{t(SHOP.address, "தியாகதுருகம், கள்ளக்குறிச்சி")}</p>
+            <h1 className="mt-5 font-display text-[clamp(2.6rem,5.5vw,5rem)] leading-[1.05]">{t("Fresh and Pure", "Fresh and Pure")}<br /><span className="text-[#9f4c20]">{t("Chekku Oil.", "செக்கு எண்ணெய்")}</span></h1>
+            <p className="mt-6 max-w-[460px] text-[17px] leading-8">{t("Cold-pressed sesame, coconut and groundnut oils, delivered to your doorstep.", "செக்கு நல்லெண்ணெய், தேங்காய் எண்ணெய், கடலை எண்ணெய் உங்கள் வீட்டுக்கே.")}</p>
+            <Link href="/products" className="btn-primary mt-8">{t("Order now", "ஆர்டர் செய்ய")} <ArrowUpRight size={16} /></Link>
           </div>
-          <Image src="/images/collection_of_Oils.jpeg" alt="Fresh and Pure groundnut oil bottles" width={864} height={1030} priority className="mx-auto h-auto w-full max-w-[480px]" />
+        </div>
+        <div className="relative h-[380px] md:absolute md:bottom-0 md:right-0 md:top-[76px] md:h-auto md:w-[52%]">
+          <Image src="/images/collection_of_Oils.jpeg" alt="Fresh and Pure oil bottles" fill priority sizes="(max-width: 768px) 100vw, 52vw" className="object-cover object-[center_70%] [mask-image:linear-gradient(to_bottom,transparent,black_20%)] md:[mask-image:linear-gradient(to_right,transparent,black_25%)]" />
         </div>
       </section>
 
       <section className="section-pad">
         <div className="container">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <h2 className="font-display text-4xl md:text-5xl">Our oils</h2>
-            <Link href="/products" className="btn-quiet">View all sizes <ArrowUpRight size={15} /></Link>
+            <h2 className="font-display text-4xl md:text-5xl">{t("Our oils", "எங்கள் எண்ணெய்கள்")}</h2>
+            <Link href="/products" className="btn-quiet">{t("View all sizes", "எல்லா அளவுகளும்")} <ArrowUpRight size={15} /></Link>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {PRODUCTS.map((p) => (
@@ -35,11 +42,10 @@ export default function Home() {
                 <div className="flex h-[300px] items-center justify-center">
                   <Image src={p.image} alt={p.english} width={230} height={340} className="h-[280px] w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <p className="text-sm font-bold text-[#d87936]">{p.english}</p>
-                <h3 className="mt-1 font-display text-2xl">{p.name}</h3>
+                <h3 className="font-display text-2xl">{t(p.english, p.name)}</h3>
                 <div className="mt-5 flex items-center justify-between border-t border-[#18352d]/15 pt-4">
                   <span className="font-bold">{rupees(p.prices["1L"])} / 1L</span>
-                  <span className="flex items-center gap-1 text-xs font-bold">Choose size <ArrowUpRight size={14} /></span>
+                  <span className="flex items-center gap-1 text-xs font-bold">{t("Choose size", "அளவு தேர்வு")} <ArrowUpRight size={14} /></span>
                 </div>
               </Link>
             ))}
@@ -49,7 +55,7 @@ export default function Home() {
 
       <section className="paper-grid section-pad">
         <div className="container">
-          <h2 className="font-display text-4xl md:text-5xl">How to order</h2>
+          <h2 className="font-display text-4xl md:text-5xl">{t("How to order", "ஆர்டர் செய்வது எப்படி")}</h2>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <li key={step} className="card-line bg-[#fffdf8] p-7">
