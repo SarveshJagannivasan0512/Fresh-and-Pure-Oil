@@ -3,5 +3,9 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = { title: { default: "Fresh & Pure | Cold-Pressed Oils", template: "%s | Fresh & Pure" }, description: "Traceable, cold-pressed sesame, coconut and groundnut oils from Kerala.", keywords: ["cold pressed oil", "sesame oil", "coconut oil", "groundnut oil", "Kerala"], openGraph: { title: "Fresh & Pure Cold-Pressed Oils", description: "Good seeds. Slow pressing. Better everyday cooking.", type: "website" } };
+export const metadata: Metadata = {
+  title: { default: "Fresh and Pure Chekku Oil", template: "%s | Fresh and Pure Chekku Oil" },
+  description: "Cold-pressed sesame, coconut and groundnut oils from Thiyagadurgam, Kallakurichi. Order on WhatsApp.",
+  openGraph: { title: "Fresh and Pure Chekku Oil", description: "Order cold-pressed oils on WhatsApp. Doorstep delivery.", type: "website" },
+};
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en"><body><Header />{children}<Footer /></body></html>; }

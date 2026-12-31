@@ -1,15 +1,65 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Check, Leaf, MessageCircle, ShieldCheck, Star } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { PRODUCTS, rupees, SHOP, whatsappLink } from "@/data/shop";
 
-const products = [{ name: "செக்கு நல்லெண்ணெய்", english: "Cold-Pressed Sesame Oil", image: "/images/image1.png", price: "₹280", tone: "bg-[#f3ead5]" }, { name: "மாசெக்கு தேங்காய் எண்ணெய்", english: "Cold-Pressed Coconut Oil", image: "/images/image2.png", price: "₹300", tone: "bg-[#e8efe6]" }, { name: "செக்கு கடலை எண்ணெய்", english: "Cold-Pressed Groundnut Oil", image: "/images/image3.png", price: "₹250", tone: "bg-[#f2dfce]" }];
-const testimonials = [{ quote: "The sesame oil smells like the one my grandmother used. It has made our everyday food taste like home again.", name: "Ananya R.", place: "Bengaluru" }, { quote: "The clarity and aroma are exceptional. We now keep all three bottles in our kitchen.", name: "Raghav S.", place: "Kochi" }, { quote: "A thoughtful product from a thoughtful family business. Delivery was quick and the packaging felt considered.", name: "Meera K.", place: "Chennai" }];
+const steps = ["Choose your oil and size", "Send the order on WhatsApp", "Pay by UPI after we confirm", "Get it at your doorstep"];
 
-export default function Home() { return <main>
-  <section className="relative overflow-hidden bg-[#f6f2e9] pt-[76px]"><div className="container grid min-h-[650px] items-center gap-10 py-16 lg:grid-cols-[1.02fr_.98fr] lg:py-20"><div className="reveal relative z-10"><p className="eyebrow">Small-batch oils · Since 1987</p><h1 className="mt-6 max-w-[680px] font-display text-[clamp(3.4rem,7vw,6.7rem)] leading-[.92] tracking-[-.05em]">Good seeds.<br/><span className="text-[#d87936]">Slow pressing.</span><br/>Better cooking.</h1><p className="mt-7 max-w-[500px] text-[17px] leading-8 text-[#527064]">Traceable, cold-pressed oils made in Kerala for the dishes, rituals and people you bring to the table.</p><div className="mt-9 flex flex-wrap items-center gap-5"><Link href="/products" className="btn-primary">Explore the oils <ArrowUpRight size={16}/></Link><Link href="/about" className="btn-quiet">Why Fresh & Pure <ArrowDownRight size={15}/></Link></div><div className="mt-10 flex items-center gap-3 text-xs font-bold text-[#527064]"><span className="grid size-8 place-items-center rounded-full bg-[#dce7d8]"><Check size={15}/></span> From seed to bottle, nothing hidden.</div></div><div className="relative mx-auto w-full max-w-[540px] lg:min-h-[560px]"><div className="absolute right-2 top-8 h-[370px] w-[370px] rounded-full bg-[#dce7d8] lg:h-[500px] lg:w-[500px]"/><Image src="/images/cooking_oil.webp" alt="Fresh and Pure cold-pressed oil bottle with fresh ingredients" width={600} height={760} priority className="float relative z-10 mx-auto h-[520px] w-auto object-contain drop-shadow-[0_30px_20px_rgba(24,53,45,.18)] lg:h-[620px]"/><div className="absolute bottom-12 left-0 z-20 max-w-[180px] border border-[#ded8ca] bg-[#fffdf8]/90 p-4 backdrop-blur"><p className="eyebrow">The house note</p><p className="mt-2 font-display text-lg">Nutty, grassy, unmistakably real.</p></div></div></div><div className="border-t border-[#ded8ca] bg-[#fffdf8]/60"><div className="marquee flex w-[200%] gap-12 py-4 text-[11px] font-bold uppercase tracking-[.2em] text-[#527064]"><span>Wood-pressed</span><span>•</span><span>No additives</span><span>•</span><span>Farmer-first</span><span>•</span><span>Wood-pressed</span><span>•</span><span>No additives</span><span>•</span><span>Farmer-first</span></div></div></section>
-  <section className="section-pad"><div className="container"><div className="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="eyebrow">The everyday collection</p><h2 className="mt-3 font-display text-4xl tracking-[-.03em] md:text-5xl">A better bottle<br/>for every recipe.</h2></div><Link href="/products" className="btn-quiet">View all oils <ArrowUpRight size={15}/></Link></div><div className="mt-12 grid gap-5 md:grid-cols-3">{products.map((p, i) => <Link href="/products" key={p.english} className={`group relative overflow-hidden p-5 ${p.tone} card-line`}><div className="flex items-start justify-between"><span className="font-display text-2xl">0{i + 1}</span><span className="rounded-full border border-[#18352d]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">1 litre</span></div><div className="relative mt-2 flex h-[300px] items-center justify-center"><Image src={p.image} alt={p.english} width={230} height={340} className="h-[280px] w-auto object-contain transition-transform duration-500 group-hover:scale-105"/></div><p className="text-sm font-bold text-[#d87936]">{p.english}</p><h3 className="mt-1 font-display text-2xl">{p.name}</h3><div className="mt-5 flex items-center justify-between border-t border-[#18352d]/15 pt-4"><span className="font-bold">{p.price}</span><span className="flex items-center gap-1 text-xs font-bold">Add to cart <ArrowUpRight size={14}/></span></div></Link>)}</div></div></section>
-  <section className="paper-grid section-pad"><div className="container grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><div><p className="eyebrow">The F&P difference</p><h2 className="mt-3 font-display text-4xl md:text-5xl">Less machinery.<br/><span className="text-[#d87936]">More character.</span></h2><p className="mt-6 max-w-md text-[16px] leading-8 text-[#527064]">We keep the process slow on purpose. That is how natural aroma, colour and the good stuff stay in the bottle.</p><Link href="/about" className="btn-quiet mt-8">See how we press <ArrowUpRight size={15}/></Link></div><div className="grid gap-4 sm:grid-cols-2"><div className="card-line bg-[#fffdf8] p-7"><Leaf className="text-[#d87936]" size={27}/><h3 className="mt-7 font-display text-2xl">Cold-pressed</h3><p className="mt-3 text-sm leading-7 text-[#527064]">Low heat, small batches and the original flavour of the seed.</p></div><div className="card-line bg-[#fffdf8] p-7 sm:mt-12"><ShieldCheck className="text-[#d87936]" size={27}/><h3 className="mt-7 font-display text-2xl">Nothing hidden</h3><p className="mt-3 text-sm leading-7 text-[#527064]">No refining, bleaching or fragrance. Just the oil you came for.</p></div><div className="card-line bg-[#fffdf8] p-7"><Star className="text-[#d87936]" size={27}/><h3 className="mt-7 font-display text-2xl">Kitchen trusted</h3><p className="mt-3 text-sm leading-7 text-[#527064]">Loved by home cooks, chefs and the families who taught us.</p></div><div className="card-line bg-[#fffdf8] p-7 sm:mt-12"><span className="font-display text-5xl text-[#d87936]">3</span><h3 className="mt-4 font-display text-2xl">Generations</h3><p className="mt-3 text-sm leading-7 text-[#527064]">One family recipe, carried forward with care.</p></div></div></div></section>
-  <section className="section-pad"><div className="container"><div className="grid gap-10 lg:grid-cols-[.75fr_1.25fr]"><div><p className="eyebrow">Our method</p><h2 className="mt-3 font-display text-4xl md:text-5xl">The good stuff<br/>takes time.</h2></div><div className="grid gap-0">{["Harvest with our partner farms", "Clean and sun-dry the seeds", "Press slowly in small batches", "Bottle, seal and send to you"].map((step, i) => <div key={step} className="flex gap-6 border-t border-[#ded8ca] py-6"><span className="font-display text-2xl text-[#d87936]">0{i + 1}</span><div><h3 className="font-display text-2xl">{step}</h3><p className="mt-2 text-sm leading-7 text-[#527064]">A careful hand at every stage keeps the flavour honest.</p></div></div>)}</div></div></div></section>
-  <section className="bg-[#18352d] py-20 text-[#f6f2e9]"><div className="container"><div className="flex flex-col justify-between gap-8 md:flex-row md:items-end"><div><p className="eyebrow !text-[#e9a16a]">From our customers</p><h2 className="mt-3 font-display text-4xl md:text-5xl">Good oil gets<br/>talked about.</h2></div><div className="flex gap-1 text-[#e9a16a]">{[1,2,3,4,5].map(i => <Star key={i} size={15} fill="currentColor"/>)}</div></div><div className="mt-12 grid gap-4 md:grid-cols-3">{testimonials.map(t => <figure key={t.name} className="border border-white/15 p-6"><div className="flex gap-1 text-[#e9a16a]">{[1,2,3,4,5].map(i => <Star key={i} size={13} fill="currentColor"/>)}</div><blockquote className="mt-8 font-display text-2xl leading-tight">“{t.quote}”</blockquote><figcaption className="mt-8 text-xs font-bold uppercase tracking-widest text-[#b4c8b6]">{t.name} · {t.place}</figcaption></figure>)}</div></div></section>
-  <section className="section-pad"><div className="container relative overflow-hidden bg-[#e9a16a] px-7 py-12 md:px-16 md:py-16"><div className="absolute -right-20 -top-20 size-72 rounded-full border-[40px] border-white/15"/><div className="relative max-w-2xl"><p className="eyebrow !text-[#18352d]">Ready for a better bottle?</p><h2 className="mt-4 font-display text-5xl leading-[.95] tracking-[-.04em] md:text-6xl">Order fresh.<br/>Live pure.</h2><div className="mt-8 flex flex-wrap gap-5"><Link href="/products" className="btn-primary bg-[#18352d]">Shop the collection <ArrowUpRight size={16}/></Link><a href="https://wa.me/917305801920" className="btn-quiet border-[#18352d]">Quick order on WhatsApp <MessageCircle size={15}/></a></div></div></div></section>
-</main> }
+export default function Home() {
+  return (
+    <main>
+      <section className="relative overflow-hidden bg-[#f6f2e9] pt-[76px]">
+        <div className="container grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-20">
+          <div className="reveal">
+            <p className="eyebrow">{SHOP.address}</p>
+            <h1 className="mt-6 font-display text-[clamp(3rem,6vw,5.5rem)] leading-[.95] tracking-[-.05em]">Fresh and Pure<br /><span className="text-[#d87936]">Chekku Oil.</span></h1>
+            <p className="mt-7 max-w-[500px] text-[17px] leading-8 text-[#527064]">Cold-pressed sesame, coconut and groundnut oils, delivered to your doorstep.</p>
+            <div className="mt-9 flex flex-wrap items-center gap-5">
+              <Link href="/products" className="btn-primary">Explore the oils <ArrowUpRight size={16} /></Link>
+              <a href={whatsappLink(`Hello ${SHOP.name}, I would like to order.`)} target="_blank" rel="noopener noreferrer" className="btn-quiet">Order on WhatsApp <MessageCircle size={15} /></a>
+            </div>
+          </div>
+          <Image src="/images/collection_of_Oils.jpeg" alt="Fresh and Pure groundnut oil bottles" width={864} height={1030} priority className="mx-auto h-auto w-full max-w-[480px]" />
+        </div>
+      </section>
+
+      <section className="section-pad">
+        <div className="container">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <h2 className="font-display text-4xl md:text-5xl">Our oils</h2>
+            <Link href="/products" className="btn-quiet">View all sizes <ArrowUpRight size={15} /></Link>
+          </div>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {PRODUCTS.map((p) => (
+              <Link href="/products" key={p.id} className={`group card-line p-5 ${p.tone}`}>
+                <div className="flex h-[300px] items-center justify-center">
+                  <Image src={p.image} alt={p.english} width={230} height={340} className="h-[280px] w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
+                </div>
+                <p className="text-sm font-bold text-[#d87936]">{p.english}</p>
+                <h3 className="mt-1 font-display text-2xl">{p.name}</h3>
+                <div className="mt-5 flex items-center justify-between border-t border-[#18352d]/15 pt-4">
+                  <span className="font-bold">{rupees(p.prices["1L"])} / 1L</span>
+                  <span className="flex items-center gap-1 text-xs font-bold">Choose size <ArrowUpRight size={14} /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="paper-grid section-pad">
+        <div className="container">
+          <h2 className="font-display text-4xl md:text-5xl">How to order</h2>
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, i) => (
+              <li key={step} className="card-line bg-[#fffdf8] p-7">
+                <span className="font-display text-3xl text-[#d87936]">{i + 1}</span>
+                <p className="mt-4 font-display text-2xl">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </main>
+  );
+}
