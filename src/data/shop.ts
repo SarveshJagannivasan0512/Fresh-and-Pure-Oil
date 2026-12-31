@@ -3,9 +3,9 @@
 export const SHOP = {
   name: "Fresh and Pure Chekku Oil",
   address: "Thiyagadurgam, Kallakurichi",
-  phoneDisplay: "93618 69882",
-  whatsappNumber: "919361869882", // country code + number, digits only
-  instagramUrl: "", // paste the full Instagram link between the quotes
+  phoneDisplay: "9790359934",
+  whatsappNumber: "919790359934", // country code + number, digits only
+  instagramUrl: "https://www.instagram.com/freshandpure14/", // paste the full Instagram link between the quotes
 };
 
 export const SIZES = ["500ml", "1L", "5L"] as const;
@@ -30,7 +30,7 @@ export const PRODUCTS: Product[] = [
     image: "/images/image1.png",
     desc: "Nutty and aromatic, for tempering, frying and finishing.",
     tone: "bg-[#f3ead5]",
-    prices: { "500ml": 162, "1L": 280, "5L": 1232 },
+    prices: { "500ml": 230, "1L": 460, "5L": 2300 },
   },
   {
     id: "coconut",
@@ -39,7 +39,7 @@ export const PRODUCTS: Product[] = [
     image: "/images/image2.png",
     desc: "Light and fragrant, for cooking, baking and daily use.",
     tone: "bg-[#e8efe6]",
-    prices: { "500ml": 174, "1L": 300, "5L": 1320 },
+    prices: { "500ml": 215, "1L": 430, "5L": 2150 },
   },
   {
     id: "groundnut",
@@ -48,7 +48,7 @@ export const PRODUCTS: Product[] = [
     image: "/images/image3.png",
     desc: "A warm, rounded oil for everyday cooking.",
     tone: "bg-[#f2dfce]",
-    prices: { "500ml": 145, "1L": 250, "5L": 1100 },
+    prices: { "500ml": 145, "1L": 290, "5L": 1450 },
   },
 ];
 
